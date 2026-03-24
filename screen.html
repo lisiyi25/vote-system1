@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>实时排行榜</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+
+ref,
+
+onValue
+
+}
+
+from
+
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const week="202401";
+
+onValue(
+
+ref(db,"votes/"+week),
+
+(snapshot)=>{
+
+const data=snapshot.val();
+
+const votes=
+
+data?Object.values(data):[];
+
+votes.sort(
+
+(a,b)=>b.score-a.score
+
+);
+
+const board=
+
+document.getElementById("board");
+
+board.innerHTML="";
+
+votes.forEach((v,i)=>{
+
+const row=document.createElement("div");
+
+row.className="rank";
+
+row.innerHTML=
+
+(i+1)+
+
+". "+
+
+v.name+
+
+" - "+
+
+v.score;
+
+board.appendChild(row);
+
+});
+
+}
+
+);
+
+</script>
+
+</head>
+
+<body>
+
+<h1>实时排行榜</h1>
+
+<div id="board"></div>
+
+</body>
+
+</html>

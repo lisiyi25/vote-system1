@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>课堂投票后台</title>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>课堂投票系统</h1>
+
+周次编号：
+
+<input id="week">
+
+<button onclick="createQR()">
+
+生成二维码
+
+</button>
+
+<div id="qrcode"></div>
+
+<br>
+
+<a href="screen.html" target="_blank">
+
+打开实时排行榜
+
+</a>
+
+<script>
+
+function createQR(){
+
+const week=document.getElementById("week").value;
+
+const url=
+
+location.origin+
+
+"/vote-system/vote.html?week="+week;
+
+document.getElementById("qrcode").innerHTML="";
+
+new QRCode(
+
+document.getElementById("qrcode"),
+
+url
+
+);
+
+}
+
+</script>
+
+</body>
+
+</html>

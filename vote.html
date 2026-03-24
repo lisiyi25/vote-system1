@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>学生投票</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+
+ref,
+
+push,
+
+get
+
+}
+
+from
+
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+window.submitVote=async function(){
+
+const week=
+
+new URLSearchParams(location.search)
+
+.get("week");
+
+const name=
+
+document.getElementById("name").value;
+
+const score=
+
+document.getElementById("score").value;
+
+const voteRef=ref(db,"votes/"+week+"/"+name);
+
+const snapshot=await get(voteRef);
+
+if(snapshot.exists()){
+
+alert("你已经投过票");
+
+return;
+
+}
+
+push(
+
+ref(db,"votes/"+week),
+
+{
+
+name:name,
+
+score:score,
+
+time:new Date().toLocaleString()
+
+}
+
+);
+
+alert("投票成功");
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>小组展示评分</h2>
+
+姓名
+
+<input id="name">
+
+<br><br>
+
+评分
+
+<input id="score" type="number" min="0" max="10">
+
+<br><br>
+
+<button onclick="submitVote()">
+
+提交评分
+
+</button>
+
+</body>
+
+</html>
